@@ -1,0 +1,12 @@
+{
+  "name": "rotation-trainer",
+  "version": "1.0.0",
+  "description": "Node.js script that trains 3 hand-rotation MLP models from recorded session data",
+  "main": "train.js",
+  "scripts": {
+    "train": "node train.js"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs-node": "^4.22.0"
+  }
+}

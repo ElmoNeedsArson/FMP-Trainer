@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotation Trainer</title>
+  <link rel="stylesheet" href="trainer.css">
+</head>
+<body>
+
+  <div id="trainer">
+
+    <div id="header">
+      <div id="header-center">
+        <span>YAW</span> <span id="display-yaw">0</span>
+        <span>PITCH</span> <span id="display-pitch">0</span>
+        <span>ROLL</span> <span id="display-roll">0</span>
+      </div>
+      <div id="header-right">
+        <button id="clear-storage-btn">Clear Storage</button>
+        <button id="export-btn">Export JSON</button>
+      </div>
+    </div>
+
+    <div id="content">
+
+      <div id="cube-panel">
+        <canvas id="three-canvas"></canvas>
+        <div id="coverage-panel">
+          <canvas id="coverage-grid"></canvas>
+          <div id="coverage-grid-label">COVERAGE  <span id="coverage-count">0 / 512</span></div>
+          <div id="grid-hover-info"></div>
+        </div>
+      </div>
+
+      <div id="cam-panel">
+        <div class="cam-view">
+          <div class="cam-label">FRONT</div>
+          <div class="cam-wrapper">
+            <video id="video-front" autoplay playsinline muted></video>
+            <canvas id="canvas-front"></canvas>
+          </div>
+        </div>
+        <div class="cam-view">
+          <div class="cam-label">SIDE</div>
+          <div class="cam-wrapper">
+            <video id="video-side" autoplay playsinline muted></video>
+            <canvas id="canvas-side"></canvas>
+          </div>
+          <div id="side-placeholder">
+            <a id="phone-url-link" href="#" target="_blank" class="hidden">Open on phone ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="controls">
+      <div id="frame-info">
+        <div id="frame-bar-track"><div id="frame-bar-inner"></div></div>
+        <span id="frame-count-label">0 frames &nbsp;(target ~50)</span>
+      </div>
+      <div id="btn-row">
+        <button id="undo-btn">UNDO</button>
+        <button id="record-btn">HOLD TO RECORD &nbsp;[SPACE]</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="importmap">{"imports": {"three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js"}}</script>
+  <script type="module" src="trainer.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules
+models*
+config.js
+json_trainings/
